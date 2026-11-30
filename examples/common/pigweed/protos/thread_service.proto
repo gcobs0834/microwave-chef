@@ -26,7 +26,12 @@ message ThreadNetworkInfo {
   bytes extended_pan_id = 4;
 }
 
+message ThreadDataset {
+  bytes operational_dataset = 1;
+}
+
 service Thread {
   rpc GetState(pw.protobuf.Empty) returns (ThreadState){}
   rpc GetNetworkInfo(pw.protobuf.Empty) returns (ThreadNetworkInfo){}
+  rpc JoinNetwork(ThreadDataset) returns (pw.protobuf.Empty){}
 }

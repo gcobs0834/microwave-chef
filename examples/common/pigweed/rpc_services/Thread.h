@@ -77,6 +77,24 @@ public:
         return ::pw::Status::Unimplemented();
 #endif // CHIP_ENABLE_OPENTHREAD
     }
+
+    ::pw::Status JoinNetwork(const chip_rpc_ThreadDataset & request, pw_protobuf_Empty & response)
+    {
+#if CHIP_ENABLE_OPENTHREAD
+        chip::ByteSpan datasetSpan(request.operational_dataset.bytes, request.operational_dataset.size);
+        if (CHIP_NO_ERROR != DeviceLayer::ThreadStackMgr().SetThreadProvision(datasetSpan))
+        {
+            return pw::Status::Internal();
+        }
+        if (CHIP_NO_ERROR != DeviceLayer::ThreadStackMgr().SetThreadEnabled(true))
+        {
+            return pw::Status::Internal();
+        }
+        return pw::OkStatus();
+#else  // CHIP_ENABLE_OPENTHREAD
+        return ::pw::Status::Unimplemented();
+#endif // CHIP_ENABLE_OPENTHREAD
+    }
 };
 
 } // namespace rpc
